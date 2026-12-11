@@ -96,6 +96,8 @@ jobs:
           tags: ${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:${{ steps.prepare.outputs.image_tag }}
           cache-from: type=registry,ref=${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:${{ steps.prepare.outputs.image_tag }}
           cache-to: type=inline
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH
           build-args: |
             CDN_URL=${{ steps.prepare.outputs.cdn_url }}
             AWS_ACCOUNT=189796657102
