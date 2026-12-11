@@ -9,6 +9,8 @@ on:
         required: true
       AWS_SECRET_ACCESS_KEY:
         required: true
+      COMPOSER_AUTH:
+        required: true
 
 jobs:
   build_latest:
@@ -36,6 +38,8 @@ jobs:
 
       - name: Build the Docker image (latest)
         uses: docker/build-push-action@v4.1.1
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           push: true
@@ -70,6 +74,8 @@ jobs:
 
       - name: Build the Docker image (dev)
         uses: docker/build-push-action@v4.1.1
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           push: true
@@ -104,6 +110,8 @@ jobs:
 
       - name: Build the Docker image (pre-release)
         uses: docker/build-push-action@v4.1.1
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           push: true

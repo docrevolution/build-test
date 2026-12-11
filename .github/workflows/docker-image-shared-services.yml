@@ -22,6 +22,8 @@ on:
         required: true
       AWS_SECRET_ACCESS_KEY_SHARED_SERVICES:
         required: true
+      COMPOSER_AUTH:
+        required: true
 
 jobs:
   build:
@@ -85,6 +87,8 @@ jobs:
       - name: Build and push Docker image
         if: steps.prepare.outputs.should_run == 'true'
         uses: docker/build-push-action@v7
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           file: ./Dockerfile_v2
