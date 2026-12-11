@@ -37,7 +37,7 @@ jobs:
           mask-password: 'true'
 
       - name: Build the Docker image (latest)
-        uses: docker/build-push-action@v4.1.1
+        uses: docker/build-push-action@v7.4.0
         env:
           COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
@@ -75,7 +75,7 @@ jobs:
           mask-password: 'true'
 
       - name: Build the Docker image (dev)
-        uses: docker/build-push-action@v4.1.1
+        uses: docker/build-push-action@v7.4.0
         env:
           COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
@@ -113,7 +113,7 @@ jobs:
           mask-password: 'true'
 
       - name: Build the Docker image (pre-release)
-        uses: docker/build-push-action@v4.1.1
+        uses: docker/build-push-action@v7.4.0
         env:
           COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:

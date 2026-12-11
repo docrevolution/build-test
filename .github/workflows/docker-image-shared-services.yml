@@ -86,7 +86,7 @@ jobs:
 
       - name: Build and push Docker image
         if: steps.prepare.outputs.should_run == 'true'
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         env:
           COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
