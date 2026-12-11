@@ -23,7 +23,7 @@ on:
       AWS_SECRET_ACCESS_KEY_SHARED_SERVICES:
         required: true
       COMPOSER_AUTH:
-        required: false
+        required: true
 
 jobs:
   build:
@@ -87,6 +87,8 @@ jobs:
       - name: Build and push Docker image
         if: steps.prepare.outputs.should_run == 'true'
         uses: docker/build-push-action@v7
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           file: ./Dockerfile_v2
@@ -94,8 +96,6 @@ jobs:
           tags: ${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:${{ steps.prepare.outputs.image_tag }}
           cache-from: type=registry,ref=${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:${{ steps.prepare.outputs.image_tag }}
           cache-to: type=inline
-          secrets: |
-            "composer_auth=${{ secrets.COMPOSER_AUTH }}"
           build-args: |
             CDN_URL=${{ steps.prepare.outputs.cdn_url }}
             AWS_ACCOUNT=189796657102
