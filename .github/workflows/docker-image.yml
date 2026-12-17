@@ -9,6 +9,8 @@ on:
         required: true
       AWS_SECRET_ACCESS_KEY:
         required: true
+      COMPOSER_AUTH:
+        required: true
 
 jobs:
   build_latest:
@@ -35,13 +37,17 @@ jobs:
           mask-password: 'true'
 
       - name: Build the Docker image (latest)
-        uses: docker/build-push-action@v4.1.1
+        uses: docker/build-push-action@v7.4.0
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           push: true
           tags: ${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:latest
           cache-from: type=registry,ref=${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:latest
           cache-to: type=inline
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH
           build-args: |
             CDN_URL=https://cdn.docrevolution.nl/files
 
@@ -69,13 +75,17 @@ jobs:
           mask-password: 'true'
 
       - name: Build the Docker image (dev)
-        uses: docker/build-push-action@v4.1.1
+        uses: docker/build-push-action@v7.4.0
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           push: true
           tags: ${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:dev
           cache-from: type=registry,ref=${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:dev
           cache-to: type=inline
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH
           build-args: |
             CDN_URL=https://uploads.my-test.docrevolution.com/assets
 
@@ -103,12 +113,16 @@ jobs:
           mask-password: 'true'
 
       - name: Build the Docker image (pre-release)
-        uses: docker/build-push-action@v4.1.1
+        uses: docker/build-push-action@v7.4.0
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
         with:
           context: .
           push: true
           tags: ${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:pre-release
           cache-from: type=registry,ref=${{ steps.login-ecr.outputs.registry }}/${{ github.event.repository.name }}:pre-release
           cache-to: type=inline
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH
           build-args: |
             CDN_URL=https://cdn.docrevolution.nl/files
